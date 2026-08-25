@@ -15,7 +15,7 @@ export interface WeatherData {
 }
 
 const defaultWeatherData: WeatherData = {
-  city: "San Francisco",
+  city: "New York",
   temperature: 18,
   weatherCode: 1,
   humidity: 65,

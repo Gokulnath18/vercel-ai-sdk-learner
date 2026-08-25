@@ -9,19 +9,32 @@ async function main() {
   console.log("Asking AI to classify support requests...");
 
   // TODO: Define the schema for a single classified request
-  // - Use z.object() to define the structure
-  // - Include 'request' field (string) and 'category' field (enum)
-  // - Categories: 'billing', 'product_issues', 'enterprise_sales', 'account_issues', 'product_feedback'
+  const requestSchema = z.object({
+    request: z.string().describe("The support request text"),
+    category: z.enum([
+      "billing",
+      "product_issues",
+      "enterprise_sales",
+      "account_issues",
+      "product_feedback",
+    ]).describe('The most relevant category for the support request.'),
+  });
 
   // TODO: Use generateText with Output.object() to classify the requests
-  // - Model: 'openai/gpt-4.1'
-  // - Prompt: Instruct to classify based on categories
-  // - Output: Output.object({ schema: yourSchema, mode: 'array' })
-  // - Access results via the 'output' property
+  const { output: requests } = await generateText({
+    model: "openai/gpt-4.1",
+    prompt: `Classify the following support requests into one of the following categories:
+      billing, product_issues, enterprise_sales, account_issues, product_feedback.
+      Return the results as a JSON array of objects with 'request' and 'category' fields.
+      \n\n${JSON.stringify(supportRequests)}`,
+    output: Output.array({ element: requestSchema }),
+  });
 
   // TODO: Display the classified results
-  // - Access the results via output property
-  // - Log as formatted JSON
+  console.log('\n--- AI Response (Structured JSON) ---');
+  // Output the validated, structured array
+  console.log(JSON.stringify(requests, null, 2));
+  console.log('-----------------------------------');
 }
 
 main().catch(console.error);
