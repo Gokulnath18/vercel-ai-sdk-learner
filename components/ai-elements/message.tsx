@@ -321,7 +321,10 @@ export const MessageBranchPage = ({
 
 export type MessageResponseProps = ComponentProps<typeof Streamdown>;
 
-const streamdownPlugins = { cjk, code, math, mermaid };
+// @streamdown/code bundles its own (older) shiki types, which don't line up
+// structurally with the shiki types streamdown itself bundles. Both packages
+// use the same language ids at runtime, so the mismatch is type-only.
+const streamdownPlugins = { cjk, code, math, mermaid } as MessageResponseProps["plugins"];
 
 export const MessageResponse = memo(
   ({ className, ...props }: MessageResponseProps) => (

@@ -17,7 +17,7 @@ const summarySchema = z.object({
   takeaways: z.string().describe("List the main decisions, action items, or next steps. **Include names** for assigned tasks. Max 2-3 bullet points or sentences."),
 });
 
-export const generateSummary = async (comments: any[]) => {
+export const generateSummary = async (comments: unknown[]) => {
   console.log('Generating summary for', comments.length, 'comments...');
  
   // TODO: Use generateText with Output.object() to create the summary

@@ -204,7 +204,12 @@ export type ReasoningContentProps = ComponentProps<
   children: string;
 };
 
-const streamdownPlugins = { cjk, code, math, mermaid };
+// @streamdown/code bundles its own (older) shiki types, which don't line up
+// structurally with the shiki types streamdown itself bundles. Both packages
+// use the same language ids at runtime, so the mismatch is type-only.
+const streamdownPlugins = { cjk, code, math, mermaid } as ComponentProps<
+  typeof Streamdown
+>["plugins"];
 
 export const ReasoningContent = memo(
   ({ className, children, ...props }: ReasoningContentProps) => (
